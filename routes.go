@@ -5,6 +5,9 @@ import "net/http"
 func (app *application) routes() *http.ServeMux {
 	mux := http.NewServeMux()
 	
+    mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+        http.ServeFile(w, r, "./index.html")
+    })
     mux.HandleFunc("GET /v1/healthcheck", app.healthcheckHandler)
 	mux.HandleFunc("POST /v1/feedback", app.createFeedbackHandler)
 	mux.HandleFunc("GET /v1/feedback", app.showAllFeedbackHandler)

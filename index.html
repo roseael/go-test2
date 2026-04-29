@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Form</title>
+    <style>
+        body { font-family: sans-serif; max-width: 500px; margin: 20px auto; padding: 20px; line-height: 1.6; }
+        input, textarea { width: 100%; margin-bottom: 10px; padding: 8px; }
+        button { background: #007bff; color: white; border: none; padding: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Give Feedback</h2>
+    <form id="feedbackForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <input type="text" id="subject" placeholder="Subject" required>
+        <textarea id="message" placeholder="Message" rows="4" required></textarea>
+        <button type="submit">Submit Feedback</button>
+    </form>
+    <div id="response"></div>
+
+    <script>
+        document.getElementById('feedbackForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            const resp = await fetch('/v1/feedback', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (resp.ok) {
+                document.getElementById('response').innerText = "Success! Feedback sent.";
+                document.getElementById('feedbackForm').reset();
+            } else {
+                document.getElementById('response').innerText = "Error sending feedback.";
+            }
+        };
+    </script>
+</body>
+</html>
